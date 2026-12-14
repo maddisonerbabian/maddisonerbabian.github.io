@@ -239,7 +239,10 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
   margin-top: 0.25rem;
 }
 
-.paper-links a {
+.paper-links > a { float: left; }
+
+.paper-links a,
+.abstract summary {
   margin-right: 0.9rem;
   border: 1px solid var(--rule);
   border-radius: 4px;
@@ -248,10 +251,28 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
   transition: border-color 0.15s ease, background 0.15s ease;
 }
 
-.paper-links a:hover {
+.paper-links a:hover,
+.abstract summary:hover,
+.abstract[open] summary {
   text-decoration: none;
   border-color: var(--accent);
   background: #f2f7f7;
+}
+
+.abstract summary {
+  display: inline-block;
+  cursor: pointer;
+  list-style: none;
+}
+
+.abstract summary::-webkit-details-marker { display: none; }
+
+.abstract p {
+  clear: both;
+  margin: 0;
+  padding: 0.7rem 0 0 1rem;
+  font-size: 0.97rem;
+  line-height: 1.65;
 }
 
 .policy-list { list-style: none; }
