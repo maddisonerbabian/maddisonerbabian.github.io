@@ -267,6 +267,20 @@ a:hover { color: var(--accent-dark); text-decoration: underline; }
 
 .abstract summary::-webkit-details-marker { display: none; }
 
+.abstract summary::after {
+  content: "";
+  display: inline-block;
+  width: 0.56em;
+  height: 0.32em;
+  margin-left: 0.4em;
+  vertical-align: 0.14em;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transition: transform 0.15s ease;
+}
+
+.abstract[open] summary::after { transform: rotate(180deg); }
+
 .abstract p {
   clear: both;
   margin: 0;
